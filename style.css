@@ -220,83 +220,6 @@ input::placeholder { color: #b8ab9c; }
   margin: 0 0 16px;
 }
 
-/* ---------- Daftar paket ---------- */
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  margin: 16px 0 4px;
-  /* tombol toggle paket: tampil seperti divider biasa */
-  width: 100%;
-  padding: 0;
-  background: none;
-  border: 0;
-  font-family: inherit;
-  cursor: pointer;
-}
-.divider::before, .divider::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-/* Panah toggle: ke atas saat paket terbuka, ke bawah saat tertutup */
-.pkg-toggle .chev {
-  width: 8px;
-  height: 8px;
-  flex: none;
-  border-right: 2px solid var(--muted);
-  border-bottom: 2px solid var(--muted);
-  transform: rotate(-135deg);
-  transition: transform .3s ease;
-}
-.pkg-toggle[aria-expanded="false"] .chev { transform: rotate(45deg); }
-/* Bungkus animasi buka-tutup: grid 1fr -> 0fr, halus tanpa tebak tinggi */
-.pkg-wrap {
-  display: grid;
-  grid-template-rows: 1fr;
-  transition: grid-template-rows .35s ease;
-}
-.pkg-wrap > .pkg-list { overflow: hidden; min-height: 0; }
-.pkg-wrap.collapsed { grid-template-rows: 0fr; }
-
-.pkg {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 2px;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  color: var(--ink);
-}
-.pkg:last-of-type { border-bottom: 0; }
-.pkg-name { font-family: var(--serif); font-size: 17px; font-weight: 700; }
-.pkg-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.pkg-price {
-  margin-left: auto;
-  font-size: 15px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.pkg-buy {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--wa);
-  white-space: nowrap;
-}
-
-.note {
-  font-size: 12px;
-  line-height: 1.55;
-  color: var(--muted);
-  text-align: center;
-  margin: 12px 0 0;
-}
 .footer {
   font-size: 12px;
   color: var(--muted);
@@ -424,25 +347,11 @@ input::placeholder { color: #b8ab9c; }
   }
   .card--flat { margin-top: 0; }
   h1 { font-size: 30px; }
-  /* Paket jadi grid 2 kolom di desktop: kartu lebih pendek,
-     lebih pas di layar laptop */
-  .pkg-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 22px;
-  }
-  .pkg-list .pkg { gap: 8px; }
-  .pkg-list .pkg-desc { white-space: nowrap; }
-  .pkg-list .pkg:nth-child(3),
-  .pkg-list .pkg:nth-child(4) { border-bottom: 0; }
   /* ---- Rapat vertikal: kartu muat satu layar laptop, tanpa scroll ---- */
   .subtitle { margin-bottom: 12px; }
   label { margin: 10px 0 6px; }
   input[type="text"], input[type="password"] { height: 44px; }
   .btn { height: 46px; }
-  .divider { margin: 12px 0 4px; }
-  .pkg { padding: 9px 2px; }
   .btn-wa { margin-top: 8px; }
-  .note { margin: 10px 0 0; }
   .footer { margin-top: 12px; }
 }

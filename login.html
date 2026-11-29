@@ -71,47 +71,10 @@
         </form>
       </div>
 
-      <!-- ===== Daftar paket (bisa di-hide / unhide) ===== -->
-      <button type="button" class="divider pkg-toggle" id="pkg-toggle" aria-expanded="false" aria-controls="pkg-wrap" onclick="togglePackages(this)">
-        <span>Pilih Paket Internet</span>
-        <span class="chev" aria-hidden="true"></span>
-      </button>
-
-      <div class="pkg-wrap collapsed" id="pkg-wrap">
-      <div class="pkg-list">
-      <a class="pkg" href="https://wa.me/6282286755130?text=Halo%2C%20saya%20mau%20beli%20paket%206%20Jam%20%28Rp5.000%29%20ARRIFDA.ID">
-        <span><span class="pkg-name">6 Jam</span><br><span class="pkg-desc">Internet 6 jam</span></span>
-        <span class="pkg-price">Rp5.000</span>
-        <span class="pkg-buy">Beli &rsaquo;</span>
-      </a>
-      <a class="pkg" href="https://wa.me/6282286755130?text=Halo%2C%20saya%20mau%20beli%20paket%2015%20Jam%20%28Rp10.000%29%20ARRIFDA.ID">
-        <span><span class="pkg-name">15 Jam</span><br><span class="pkg-desc">Internet 15 jam</span></span>
-        <span class="pkg-price">Rp10.000</span>
-        <span class="pkg-buy">Beli &rsaquo;</span>
-      </a>
-      <a class="pkg" href="https://wa.me/6282286755130?text=Halo%2C%20saya%20mau%20beli%20paket%2024%20Jam%20%28Rp15.000%29%20ARRIFDA.ID">
-        <span><span class="pkg-name">24 Jam</span><br><span class="pkg-desc">Internet 24 jam</span></span>
-        <span class="pkg-price">Rp15.000</span>
-        <span class="pkg-buy">Beli &rsaquo;</span>
-      </a>
-      </div>
-      </div>
-
-      <a class="btn btn-wa" href="https://wa.me/6282286755130?text=Halo%2C%20saya%20mau%20beli%20voucher%20ARRIFDA.ID">Beli via WhatsApp</a>
-
-      <p class="note">Belum punya kode voucher? Beli lewat WhatsApp, kode langsung dikirim setelah pembayaran.</p>
       <p class="footer">ARRIFDA.ID &middot; Solusi Internet Anti Lelet &middot; Layanan 24 Jam</p>
     </div>
   </div>
   <script>
-    /* Paket bisa di-hide / unhide lewat tombol "Pilih Paket Internet".
-       Default tertutup supaya halaman lebih rapi. */
-    function togglePackages(btn) {
-      var wrap = document.getElementById('pkg-wrap');
-      var expanded = btn.getAttribute('aria-expanded') === 'true';
-      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-      wrap.classList.toggle('collapsed', expanded);
-    }
     /* Kotak error hanya muncul kalau ada pesan error beneran.
        Di browser biasa isinya masih "$(error)" mentah -> tetap sembunyi.
        Di MikroTik, $(error) sudah diganti pesan asli, atau kosong
