@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <title>ARRIFDA.ID — Login WiFi</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="md5.js"></script>
+  <script>
+    /* Kirim login. Kalau MikroTik pakai CHAP, nilai chap-id &
+       chap-challenge sudah diisi server ke input tersembunyi di bawah,
+       jadi password dikirim sebagai hash MD5 lewat form sendin.
+       Kalau nilainya masih mentah "$(...)" (preview di browser biasa)
+       atau kosong (login tanpa CHAP), form utama dikirim seperti biasa. */
+    function submitLogin(f) {
+      var chapId = document.getElementById('chap-id').value;
+      var chapChallenge = document.getElementById('chap-challenge').value;
+      if (chapId && chapId.indexOf('$(') === -1) {
+        document.sendin.username.value = f.username.value;
+        document.sendin.password.value = hexMD5(chapId + f.password.value + chapChallenge);
+        document.sendin.submit();
+        return false;
+      }
+      return true;
+    }
+    /* Voucher: password = kode voucher yang sama */
+    function submitVoucher(f) {
+      f.password.value = f.username.value;
+      return submitLogin(f);
+    }
+  </script>
+</head>
+<body>
+  <!-- Form tersembunyi untuk login CHAP (dipakai submitLogin di atas).
+       Nilai $(...) di sini tidak terlihat di browser, dan di MikroTik
+       asli sudah diganti server dengan nilai beneran sebelum dikirim. -->
+  <form name="sendin" action="$(link-login-only)" method="post">
+    <input type="hidden" name="username">
+    <input type="hidden" name="password">
+    <input type="hidden" name="dst" value="$(link-orig)">
+    <input type="hidden" name="popup" value="true">
+  </form>
+  <input type="hidden" id="chap-id" value="$(chap-id)">
+  <input type="hidden" id="chap-challenge" value="$(chap-challenge)">
+
+  <div class="page">
+
+    <!-- Panel atas: ilustrasi sakura ukiyo-e -->
+    <div class="hero">
+      <div class="brand-mark"><img src="img/logo-dark.png" alt="ARRIFDA.ID"></div>
+    </div>
+
+    <!-- Panel bawah: form krem -->
+    <div class="card">
+      <h1>Selamat datang!</h1>
+      <p class="subtitle">Internet cepat &amp; stabil, langsung online. Masuk dengan kode voucher kamu.</p>
+
+      <div class="alert" id="login-error" hidden>$(error)</div>
+
+      <!-- ===== Form Voucher ===== -->
+      <div id="panel-voucher">
+        <form name="loginV" action="$(link-login-only)" method="post" onsubmit="return submitVoucher(this)">
+          <input type="hidden" name="dst" value="$(link-orig)">
+          <input type="hidden" name="popup" value="true">
+          <input type="hidden" name="password" value="">
+          <label for="voucher-code">Kode Voucher</label>
+          <input type="text" id="voucher-code" name="username" placeholder="Masukkan kode voucher" autocomplete="off" required>
+          <button type="submit" class="btn">Masuk</button>
+        </form>
+      </div>
+
+      <!-- ===== Daftar paket (bisa di-hide / unhide) ===== -->
+      <button type="button" class="divider pkg-toggle" id="pkg-toggle" aria-expanded="false" aria-controls="pkg-wrap" onclick="togglePackages(this)">
+        <span>Pilih Paket Internet</span>
+        <span class="chev" aria-hidden="true"></span>
+      </button>
+
+      <div class="pkg-wrap collapsed" id="pkg-wrap">
+      <div class="pkg-list">
+      <a class="pkg" href="https://wa.me/6282286755130?text=Halo%2C%20saya%20mau%20beli%20paket%206%20Jam%20%28Rp5.000%29%20ARRIFDA.ID">
+        <span><span class="pkg-name">6 Jam</span><br><span class="pkg-desc">Internet 6 jam</span></span>
+        <span class="pkg-price">Rp5.000</span>
+        <span class="pkg-buy">Beli &rsaquo;</span>
+      </a>
+      <a class="pkg" href="https://wa.me/6282286755130?text=Halo%2C%20saya%20mau%20beli%20paket%2015%20Jam%20%28Rp10.000%29%20ARRIFDA.ID">
+        <span><span class="pkg-name">15 Jam</span><br><span class="pkg-desc">Internet 15 jam</span></span>
+        <span class="pkg-price">Rp10.000</span>
+        <span class="pkg-buy">Beli &rsaquo;</span>
+      </a>
+      <a class="pkg" href="https://wa.me/6282286755130?text=Halo%2C%20saya%20mau%20beli%20paket%2024%20Jam%20%28Rp15.000%29%20ARRIFDA.ID">
+        <span><span class="pkg-name">24 Jam</span><br><span class="pkg-desc">Internet 24 jam</span></span>
+        <span class="pkg-price">Rp15.000</span>
+        <span class="pkg-buy">Beli &rsaquo;</span>
+      </a>
+      </div>
+      </div>
+
+      <a class="btn btn-wa" href="https://wa.me/6282286755130?text=Halo%2C%20saya%20mau%20beli%20voucher%20ARRIFDA.ID">Beli via WhatsApp</a>
+
+      <p class="note">Belum punya kode voucher? Beli lewat WhatsApp, kode langsung dikirim setelah pembayaran.</p>
+      <p class="footer">ARRIFDA.ID &middot; Solusi Internet Anti Lelet &middot; Layanan 24 Jam</p>
+    </div>
+  </div>
+  <script>
+    /* Paket bisa di-hide / unhide lewat tombol "Pilih Paket Internet".
+       Default tertutup supaya halaman lebih rapi. */
+    function togglePackages(btn) {
+      var wrap = document.getElementById('pkg-wrap');
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      wrap.classList.toggle('collapsed', expanded);
+    }
+    /* Kotak error hanya muncul kalau ada pesan error beneran.
+       Di browser biasa isinya masih "$(error)" mentah -> tetap sembunyi.
+       Di MikroTik, $(error) sudah diganti pesan asli, atau kosong
+       kalau tidak ada error. */
+    (function () {
+      var el = document.getElementById('login-error');
+      if (!el) return;
+      var t = el.textContent.trim();
+      if (t && t.indexOf('$(') === -1) el.hidden = false;
+    })();
+  </script>
+</body>
+</html>

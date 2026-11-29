@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <title>ARRIFDA.ID — Terhubung</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* Tanpa direktif if MikroTik di dalam JavaScript: nilai popup & link
+       status dibaca dari atribut data di <body> (diisi RouterOS), jadi
+       halaman ini tetap valid di browser biasa maupun di MikroTik. */
+    function startClock() {
+      var statusUrl = document.body.getAttribute('data-status');
+      if (document.body.getAttribute('data-popup') === 'true') {
+        open(statusUrl, 'hotspot_status', 'toolbar=0,location=0,directories=0,status=0,menubar=0,resizable=1,width=290,height=200');
+      }
+      /* Pindah otomatis ke halaman status setelah 2,5 detik */
+      setTimeout(function () { location.href = statusUrl; }, 2500);
+    }
+  </script>
+</head>
+<body onload="startClock()" data-popup="$(popup)" data-status="$(link-status)">
+  <div class="page">
+    <div class="hero hero--small">
+      <div class="brand-mark"><img src="img/logo-dark.png" alt="ARRIFDA.ID"></div>
+    </div>
+    <div class="card card--flat center">
+      <div class="check">&#10003;</div>
+      <h1>Anda sudah terhubung!</h1>
+      <p class="subtitle">Selamat berselancar. Halaman ini akan pindah otomatis ke halaman status.</p>
+      <a class="btn" href="$(link-status)">Lihat Status</a>
+      <p class="footer">ARRIFDA.ID &middot; Solusi Internet Anti Lelet &middot; Layanan 24 Jam</p>
+    </div>
+  </div>
+</body>
+</html>
