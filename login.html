@@ -25,11 +25,6 @@
       }
       return true;
     }
-    /* Voucher: password = kode voucher yang sama */
-    function submitVoucher(f) {
-      f.password.value = f.username.value;
-      return submitLogin(f);
-    }
   </script>
 </head>
 <body>
@@ -55,18 +50,19 @@
     <!-- Panel bawah: form krem -->
     <div class="card">
       <h1>Selamat datang!</h1>
-      <p class="subtitle">Internet cepat &amp; stabil, langsung online. Masuk dengan kode voucher kamu.</p>
+      <p class="subtitle">Internet cepat &amp; stabil, langsung online. Masuk dengan username dan password voucher kamu.</p>
 
       <div class="alert" id="login-error" hidden>$(error)</div>
 
-      <!-- ===== Form Voucher ===== -->
+      <!-- ===== Form Login (username + password voucher) ===== -->
       <div id="panel-voucher">
-        <form name="loginV" action="$(link-login-only)" method="post" onsubmit="return submitVoucher(this)">
+        <form name="login" action="$(link-login-only)" method="post" onsubmit="return submitLogin(this)">
           <input type="hidden" name="dst" value="$(link-orig)">
           <input type="hidden" name="popup" value="true">
-          <input type="hidden" name="password" value="">
-          <label for="voucher-code">Kode Voucher</label>
-          <input type="text" id="voucher-code" name="username" placeholder="Masukkan kode voucher" autocomplete="off" required>
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" placeholder="Masukkan username" autocomplete="off" required>
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Masukkan password" autocomplete="off" required>
           <button type="submit" class="btn">Masuk</button>
         </form>
       </div>

@@ -8,7 +8,7 @@ login page saja (voucher saja, tanpa member), pemasangan di MikroTik urusan klie
 
 | File | Fungsi |
 |------|--------|
-| `login.html` | Halaman utama: form voucher, daftar paket, tombol WhatsApp |
+| `login.html` | Halaman utama: form login username + password voucher |
 | `alogin.html` | Halaman sukses login, auto-pindah ke status |
 | `status.html` | Status koneksi: username, IP, MAC, uptime, sisa waktu, download/upload |
 | `logout.html` | Konfirmasi sudah logout + tombol login lagi |
@@ -26,22 +26,16 @@ Total folder: ~330 KB — ringan, aman untuk flash router kecil.
 |------|-------|
 | Brand | ARRIFDA.ID — "Solusi Internet Anti Lelet" |
 | Logo | `img/logo-dark.png` (monogram A + ARRIFDA.ID, dari foto logo yang dikirim Anto) |
-| Nomor WhatsApp | 082286755130 (`wa.me/6282286755130`) — tombol beli & chat admin |
-| Paket | 6 Jam Rp5.000 / 15 Jam Rp10.000 / 24 Jam Rp15.000 |
-| Login | Voucher saja (tanpa tab Member) |
+| Nomor WhatsApp | 082286755130 (`wa.me/6282286755130`) — chat admin di halaman error |
+| Login | Username + password voucher (tanpa tab Member) |
 
-## Alur beli voucher lewat WhatsApp (yang dialami pelanggan)
+## Alur login voucher (yang dialami pelanggan)
 
 1. Pelanggan sambung WiFi → halaman login ini muncul.
-2. Pelanggan ketuk **"Pilih Paket Internet"** (daftar paket default tertutup,
-   ketuk sekali untuk membuka) → ketuk paket, mis. **6 Jam Rp5.000**,
-   atau ketuk tombol hijau **"Beli via WhatsApp"**.
-3. WhatsApp terbuka otomatis ke nomor **082286755130** dengan pesan sudah
-   terisi, mis. *"Halo, saya mau beli paket 6 Jam (Rp5.000) ARRIFDA.ID"* —
-   pelanggan tinggal kirim.
-4. Anto balas, terima pembayaran, lalu kirim **kode voucher** ke pelanggan.
-5. Pelanggan ketik kode voucher di kolom login → **Masuk** → langsung online.
-   (Kode voucher = username sekaligus password di hotspot.)
+2. Pelanggan masukkan **username** dan **password** dari kartu voucher
+   (keduanya tercetak di voucher, username dan password berbeda) → **Masuk**.
+3. Kalau benar → langsung online. Kalau salah → halaman error muncul,
+   ada tombol chat admin via WhatsApp di sana.
 
 ## Cara pasang di MikroTik — tinggal pasang, tidak ada penyesuaian file lagi
 
@@ -83,22 +77,23 @@ Total folder: ~330 KB — ringan, aman untuk flash router kecil.
    ```
    (`wa.me` itu link singkatnya; saat diklik dia dialihkan ke
    `api.whatsapp.com`, jadi keduanya harus diizinkan.)
-   **Cara tes:** dari HP yang BELUM login, sambung ke WiFi hotspot, ketuk
-   "Beli via WhatsApp" — WhatsApp harus langsung terbuka ke chat Anto.
+   **Cara tes:** dari HP yang BELUM login, buat login gagal sekali
+   (sengaja salah password) → di halaman error, ketuk
+   "Chat Admin via WhatsApp" — WhatsApp harus langsung terbuka ke chat Anto.
    Kalau malah muncul halaman error / tidak bisa dibuka, berarti Walled
    Garden belum aktif — ulangi langkah 4.
 5. Buat user voucher di **IP → Hotspot → Users** (atau User Manager):
-   username = kode voucher, password = kode voucher yang sama
-   (halaman login mengirim password = kode voucher).
+   username dan password diisi sesuai yang tercetak di kartu voucher
+   (username dan password berbeda — jangan samakan).
 6. Tes login: sambungkan HP ke WiFi hotspot, halaman login ini harus muncul.
-   Masukkan kode voucher → harus langsung online.
+   Masukkan username + password voucher → harus langsung online.
 
 ## Kalau ada masalah
 
 | Gejala | Penyebab & solusi |
 |--------|-------------------|
 | Tombol WhatsApp tidak bisa dibuka sebelum login | Walled Garden belum ditambahkan — ulangi langkah 4 di atas |
-| Kode voucher ditolak / "invalid username or password" | User voucher belum dibuat, atau password beda dengan username — cek langkah 5 |
+| Username/password ditolak / "invalid username or password" | User voucher belum dibuat, atau username/password salah ketik — cek langkah 5 |
 | Halaman login tidak muncul saat sambung WiFi | File belum masuk ke folder `hotspot` router, atau HTML Directory di Server Profile bukan `hotspot` — cek langkah 1 dan 2 |
 | Setelah login langsung logout / halaman status tidak tampil | Cek `md5.js` sudah terunggah (langkah 3); kalau hotspot pakai PAP saja, file ini tidak dipakai |
 
