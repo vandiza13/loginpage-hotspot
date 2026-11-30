@@ -2,17 +2,17 @@
 
 Template login page hotspot gaya elegan (split krem + ilustrasi sakura ukiyo-e)
 untuk **ARRIFDA.ID**, mendukung **RouterOS v6 & v7** (HTTP-CHAP maupun HTTP-PAP),
-100% self-contained tanpa CDN, font, atau link eksternal.
+self-contained tanpa CDN/font eksternal.
 
 ## Struktur Folder
 
 ```text
 loginpage-hotspot/
-├── login.html              # Halaman login voucher (CHAP + PAP)
+├── login.html              # Halaman login voucher (CHAP + PAP) + info WA admin
 ├── alogin.html             # Halaman sukses login, auto-pindah ke status.html
 ├── status.html             # Status koneksi (uptime, sisa waktu/kuota, download/upload, logout hapus cookie)
 ├── logout.html             # Konfirmasi sudah logout + tombol login lagi
-├── error.html              # Halaman fatal error hotspot
+├── error.html              # Halaman fatal error hotspot + tombol WA admin
 ├── style.css               # CSS responsif mobile & desktop (self-contained)
 ├── md5.js                  # MD5 RFC 1321 binary-safe khusus CHAP MikroTik
 ├── img/
@@ -24,15 +24,13 @@ loginpage-hotspot/
 
 Total ukuran aset hotspot: ~299 KB — ringan untuk router dengan flash kecil (16 MB).
 
-## Alur Pelanggan
+## Data Klien
 
-1. Pelanggan sambung ke WiFi → halaman `login.html` muncul otomatis.
-2. Masukkan **username** dan **password** voucher → klik **Masuk**.
-3. Jika benar → `alogin.html` tampil ~2 detik lalu otomatis masuk ke `status.html`.
-4. Jika salah (atau voucher habis / sudah dipakai di perangkat lain) → `login.html`
-   menampilkan kotak error merah (username tetap terisi agar tidak perlu mengetik ulang).
-5. Jika klik **Logout** di `status.html` → cookie login ikut dihapus (`erase-cookie=on`)
-   sehingga pelanggan bisa langsung ganti voucher lain.
+| Data | Nilai |
+|------|-------|
+| Brand | ARRIFDA.ID — "Solusi Internet Anti Lelet" |
+| WhatsApp Admin | `0822-8675-5130` (`wa.me/6282286755130`) |
+| Metode Login | Username + Password voucher (HTTP-CHAP & HTTP-PAP otomatis) |
 
 ---
 
@@ -40,7 +38,7 @@ Total ukuran aset hotspot: ~299 KB — ringan untuk router dengan flash kecil (1
 
 ### Cara 1 — Terminal 1 Baris (Bisa Copas dari Aplikasi MikroTik HP maupun WinBox PC)
 
-*Syarat: MikroTik menyala dan terhubung ke internet.*
+*Syarat: MikroTik menyala dan terhubung ke internet. Skrip hanya menyalin 9 file tampilan ke folder hotspot dan tidak mengubah konfigurasi router.*
 
 Buka **Terminal** di aplikasi MikroTik HP (atau **WinBox → New Terminal**), salin & tempel **1 baris** berikut lalu tekan **Enter**:
 
@@ -48,7 +46,7 @@ Buka **Terminal** di aplikasi MikroTik HP (atau **WinBox → New Terminal**), sa
 { /tool fetch url="https://raw.githubusercontent.com/vandiza13/loginpage-hotspot/main/install-arrifda.rsc" dst-path="install-arrifda.rsc" check-certificate=no; :delay 1s; /import file-name="install-arrifda.rsc"; /file remove "install-arrifda.rsc" }
 ```
 
-Atau langsung salin seluruh isi [`install-arrifda.rsc`](install-arrifda.rsc) (juga sudah format 1 baris murni, tanpa file sementara).
+Atau langsung salin seluruh isi [`install-arrifda.rsc`](install-arrifda.rsc) (juga format 1 baris murni, tanpa file sementara).
 
 ### Cara 2 — Upload Langsung via WinBox → Files (Tanpa Internet di Router)
 
@@ -58,6 +56,14 @@ Atau langsung salin seluruh isi [`install-arrifda.rsc`](install-arrifda.rsc) (ju
 2. Drag & drop 7 file (`login.html`, `alogin.html`, `status.html`, `logout.html`, `error.html`, `style.css`, `md5.js`) dan folder `img/` ke dalam folder hotspot router.
 3. Pastikan di **IP → Hotspot → Server Profiles**, **HTML Directory** mengarah ke folder hotspot tersebut.
 
+### Opsional — Agar Link `wa.me` Bisa Diklik Sebelum Login
+
+Nomor `0822-8675-5130` sudah tampil jelas sebagai teks di layar. Jika ingin link WA bisa langsung diklik sebelum pelanggan login, jalankan perintah opsional berikut (1 baris):
+
+```mikrotik
+{ :foreach h in={"wa.me";"api.whatsapp.com";"*.whatsapp.com";"*.whatsapp.net"} do={ :if ([:len [/ip hotspot walled-garden find dst-host=$h]] = 0) do={ /ip hotspot walled-garden add dst-host=$h comment="ARRIFDA WhatsApp" } } }
+```
+
 ---
 
 ## Troubleshooting
@@ -66,4 +72,5 @@ Atau langsung salin seluruh isi [`install-arrifda.rsc`](install-arrifda.rsc) (ju
 |--------|-------------------|
 | Gambar logo / background tidak muncul | Pastikan folder `img/` beserta `logo-dark.png` dan `sakura-portrait.jpg` sudah ikut terunggah di dalam folder hotspot |
 | Login selalu ditolak padahal voucher benar | Pastikan `md5.js` versi terbaru ikut terunggah, dan user voucher sudah dibuat di **IP → Hotspot → Users** |
+| Link WA belum bisa dibuka sebelum login | Tambahkan rule Walled Garden opsional di atas (nomor `0822-8675-5130` tetap terbaca di layar) |
 | Setelah Logout langsung masuk lagi | Pastikan `status.html` versi terbaru sudah terpasang (membawa parameter `erase-cookie=on`) |
