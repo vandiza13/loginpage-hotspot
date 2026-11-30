@@ -6,7 +6,320 @@
   <meta http-equiv="pragma" content="no-cache">
   <meta http-equiv="expires" content="-1">
   <title>ARRIFDA.ID — Terhubung</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: #f6e3e3;
+      font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: #26211d;
+      -webkit-text-size-adjust: 100%;
+    }
+    form { margin: 0; }
+    .page {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: #f6e3e3;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+    }
+    .hero {
+      position: relative;
+      height: 400px;
+      -webkit-flex: 1 1 auto;
+      flex: 1 1 auto;
+      min-height: 180px;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      background: url('img/sakura-portrait.jpg') center 38% / cover no-repeat;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, rgba(246,227,227,0) 0%, rgba(250,245,236,.45) 55%, #faf5ec 100%);
+    }
+    .hero--small {
+      -webkit-flex: 0 0 auto;
+      flex: 0 0 auto;
+      height: 150px;
+      min-height: 150px;
+    }
+    .hero--small::after { height: 70px; }
+    .brand-mark {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      z-index: 2;
+    }
+    .brand-mark img {
+      height: 46px;
+      width: auto;
+      max-width: 200px;
+      display: block;
+      filter: drop-shadow(0 1px 5px rgba(250,245,236,.95)) drop-shadow(0 0 10px rgba(250,245,236,.7));
+    }
+    .card {
+      position: relative;
+      z-index: 2;
+      margin-top: -80px;
+      background: #faf5ec;
+      background: rgba(250,245,236,.94);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255,255,255,.7);
+      border-radius: 30px 30px 0 0;
+      box-shadow: 0 -20px 55px rgba(62,45,35,.16);
+      padding: 20px 22px 24px;
+    }
+    .card--flat {
+      margin-top: -20px;
+      -webkit-flex: 1 0 auto;
+      flex: 1 0 auto;
+    }
+    h1 {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-size: 28px;
+      line-height: 1.15;
+      font-weight: 700;
+      margin: 4px 0 6px;
+    }
+    .subtitle {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-style: italic;
+      font-size: 14px;
+      line-height: 1.5;
+      color: #8a7d72;
+      margin: 0 0 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .02em;
+      color: #8a7d72;
+      margin: 10px 0 6px;
+    }
+    label:first-child { margin-top: 0; }
+    input[type="text"],
+    input[type="password"] {
+      display: block;
+      width: 100%;
+      height: 48px;
+      border: 1px solid #e3d9c9;
+      border-radius: 6px;
+      background: #fffdf8;
+      padding: 0 14px;
+      font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 16px;
+      color: #26211d;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus { border-color: #7d8b6f; }
+    input::placeholder { color: #b8ab9c; }
+    .btn {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 12px;
+      background: #1c1a18;
+      color: #ffffff;
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: .02em;
+      cursor: pointer;
+      margin-top: 18px;
+      text-decoration: none;
+      text-align: center;
+      line-height: 1;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+    .btn:active { opacity: .85; }
+    .btn svg {
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+      -webkit-flex-shrink: 0;
+      flex-shrink: 0;
+      fill: currentColor;
+    }
+    .btn-wa {
+      background: #1e8e4e;
+      font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #26211d;
+      border: 1px solid #e6d9c8;
+      font-family: -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+    .alert {
+      background: #fbe9e7;
+      color: #b3261e;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.45;
+      margin: 0 0 16px;
+      word-break: break-word;
+    }
+    .footer {
+      font-size: 12px;
+      color: #8a7d72;
+      text-align: center;
+      margin: 14px 0 0;
+    }
+    .rows { margin-top: 6px; }
+    .row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 13px 2px;
+      border-bottom: 1px solid #e6d9c8;
+      font-size: 14px;
+    }
+    .row:last-child { border-bottom: 0; }
+    .row .k { color: #8a7d72; padding-right: 12px; }
+    .row .v { font-weight: 600; text-align: right; word-break: break-all; }
+    .check {
+      width: 64px;
+      height: 64px;
+      margin: 6px auto 14px;
+      border-radius: 50%;
+      background: #7d8b6f;
+      color: #ffffff;
+      font-size: 32px;
+      line-height: 64px;
+      text-align: center;
+    }
+    .center { text-align: center; }
+    .big-err {
+      font-family: Georgia, 'Times New Roman', Times, serif;
+      font-size: 18px;
+      line-height: 1.5;
+      background: #fbe9e7;
+      color: #b3261e;
+      border-radius: 12px;
+      padding: 16px;
+      margin: 8px 0 4px;
+      word-break: break-word;
+    }
+    @media (min-width: 768px) {
+      body {
+        display: -webkit-flex;
+        display: flex;
+        -webkit-align-items: center;
+        align-items: center;
+        -webkit-justify-content: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+      .page {
+        max-width: none;
+        width: 100%;
+        height: auto;
+        min-height: calc(100vh - 40px);
+        display: grid;
+        grid-template-columns: .92fr 1.08fr;
+        border-radius: 24px;
+        overflow: hidden;
+        background: #faf5ec;
+        box-shadow: 0 30px 80px rgba(62,45,35,.28);
+      }
+      .hero {
+        order: 2;
+        -webkit-flex: none;
+        flex: none;
+        height: auto;
+        min-height: 520px;
+      }
+      .hero::before { background-position: 60% 20%; }
+      .hero::after {
+        left: 0;
+        top: 0;
+        bottom: 0;
+        right: auto;
+        width: 260px;
+        height: auto;
+        background: linear-gradient(to right, #faf5ec 0%, rgba(250,245,236,.5) 45%, rgba(250,245,236,0) 100%);
+      }
+      .hero--small {
+        -webkit-flex: none;
+        flex: none;
+        height: auto;
+        min-height: 0;
+      }
+      .hero--small::after { height: auto; }
+      .brand-mark {
+        left: auto;
+        right: 20px;
+        top: 20px;
+      }
+      .brand-mark img { height: 54px; }
+      .card {
+        order: 1;
+        margin-top: 0;
+        border-radius: 0;
+        border-top: 0;
+        box-shadow: none;
+        background: #faf5ec;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        padding: 28px 64px 24px;
+        display: -webkit-flex;
+        display: flex;
+        -webkit-flex-direction: column;
+        flex-direction: column;
+        -webkit-justify-content: center;
+        justify-content: center;
+      }
+      .card--flat {
+        -webkit-flex: none;
+        flex: none;
+        margin-top: 0;
+      }
+      h1 { font-size: 30px; }
+      .subtitle { margin-bottom: 12px; }
+      input[type="text"], input[type="password"] { height: 44px; }
+      .btn { height: 46px; }
+      .footer { margin-top: 12px; }
+    }
+  </style>
   <script>
     function startClock() {
       var statusUrl = document.body.getAttribute('data-status') || '';
@@ -19,7 +332,7 @@
 <body onload="startClock()" data-status="$(link-status)">
   <div class="page">
     <div class="hero hero--small">
-      <div class="brand-mark"><img src="img/logo-dark.png" alt="ARRIFDA.ID"></div>
+      <div class="brand-mark"><img src="img/logo-dark.png" height="46" alt="ARRIFDA.ID"></div>
     </div>
     <div class="card card--flat center">
       <div class="check">&#10003;</div>
