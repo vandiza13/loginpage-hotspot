@@ -8,20 +8,15 @@
   <title>ARRIFDA.ID — Terhubung</title>
   <link rel="stylesheet" href="style.css">
   <script>
-    /* Tanpa direktif if MikroTik di dalam JavaScript: nilai popup & link
-       status dibaca dari atribut data di <body> (diisi RouterOS), jadi
-       halaman ini tetap valid di browser biasa maupun di MikroTik. */
     function startClock() {
-      var statusUrl = document.body.getAttribute('data-status');
-      if (document.body.getAttribute('data-popup') === 'true') {
-        open(statusUrl, 'hotspot_status', 'toolbar=0,location=0,directories=0,status=0,menubar=0,resizable=1,width=290,height=200');
+      var statusUrl = document.body.getAttribute('data-status') || '';
+      if (statusUrl && statusUrl.indexOf('$(') === -1) {
+        setTimeout(function () { location.href = statusUrl; }, 2000);
       }
-      /* Pindah otomatis ke halaman status setelah 2,5 detik */
-      setTimeout(function () { location.href = statusUrl; }, 2500);
     }
   </script>
 </head>
-<body onload="startClock()" data-popup="$(popup)" data-status="$(link-status)">
+<body onload="startClock()" data-status="$(link-status)">
   <div class="page">
     <div class="hero hero--small">
       <div class="brand-mark"><img src="img/logo-dark.png" alt="ARRIFDA.ID"></div>

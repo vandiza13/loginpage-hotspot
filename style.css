@@ -1,21 +1,15 @@
-/* ============================================================
-   ARRIFDA.ID — Login Page Hotspot MikroTik
-   Gaya: elegan split ala referensi (krem + pink lembut + serif)
-   Semua self-contained: tanpa font/CDN eksternal. Captive portal
-   tidak bisa memuat resource luar, jadi hanya system font stack.
-   ============================================================ */
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 :root {
-  --pink-bg: #f6e3e3;      /* background luar, pink lembut */
-  --cream: #faf5ec;        /* panel form, krem */
-  --cream-2: #f3ecdd;      /* krem lebih gelap (tab, garis) */
-  --ink: #26211d;          /* teks utama */
-  --muted: #8a7d72;        /* teks sekunder */
-  --line: #e6d9c8;         /* garis pemisah */
-  --btn: #1c1a18;          /* tombol hitam */
-  --sage: #7d8b6f;         /* aksen hijau sage */
-  --wa: #1e8e4e;           /* tombol WhatsApp */
+  --pink-bg: #f6e3e3;
+  --cream: #faf5ec;
+  --cream-2: #f3ecdd;
+  --ink: #26211d;
+  --muted: #8a7d72;
+  --line: #e6d9c8;
+  --btn: #1c1a18;
+  --sage: #7d8b6f;
   --err-bg: #fbe9e7;
   --err-text: #b3261e;
   --serif: Georgia, 'Times New Roman', Times, serif;
@@ -31,48 +25,33 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+form { margin: 0; }
+
 .page {
   max-width: 480px;
   margin: 0 auto;
-  /* Tinggi pasti = tinggi layar HP (fallback vh, lalu dvh yang akurat):
-     dengan tinggi pasti, hero flex bisa mengecil/membesar supaya total
-     halaman selalu pas satu layar. Kalau isi kartu bertambah (mis. paket
-     dibuka), konten meluber dan halaman bisa di-scroll seperti biasa. */
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100svh;
   background: var(--pink-bg);
-  /* Kolom flex: hero mengisi sisa layar, kartu tetap di bawah —
-     jadi halaman HP selalu pas satu layar, tanpa scroll. */
   display: flex;
   flex-direction: column;
 }
 
-/* ---------- Hero ilustrasi (panel atas) ----------
-   Efek seperti referensi: gambar larut lembut ke background,
-   tanpa tepi kotak yang tajam. Mask membuat tepi bawah (dan
-   sedikit tepi kiri/kanan) memudar; wash krem/pink memberi
-   nuansa hazy seperti cat air. */
 .hero {
   position: relative;
   height: 400px;
-  /* Di HP hero ikut menyesuaikan tinggi layar (mengecil di HP pendek,
-     membesar di HP tinggi) dengan batas bawah 180px. */
   flex: 1 1 auto;
   min-height: 180px;
 }
 .hero::before {
   content: "";
   position: absolute;
-  inset: 0;
-  /* Gambar portrait: panel hero juga portrait, jadi gambar tampil
-     utuh tanpa kepotong. TANPA blur filter — contohnya lukisan
-     cat air yang tajam & detail, lembutnya dari gaya lukisnya
-     dan dari fade di tepinya, bukan dari blur. */
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
   background: url('img/sakura-portrait.jpg') center 38% / cover no-repeat;
   filter: saturate(.96) brightness(1.02);
-  /* fade baru mulai di 68% tinggi hero supaya pagoda & dermaga di
-     bagian bawah lukisan tetap terlihat jelas, baru larut ke krem
-     tepat sebelum kartu menutupinya */
   -webkit-mask-image:
     linear-gradient(to bottom, #000 0%, #000 68%, transparent 96%),
     linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
@@ -85,15 +64,20 @@ body {
 .hero::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   height: 110px;
-  /* wash ringan saja di ujung bawah, gambar tetap dominan */
   background: linear-gradient(to bottom,
     rgba(246,227,227,0) 0%,
     rgba(250,245,236,.35) 55%,
     var(--cream) 96%);
 }
-.hero--small { height: 150px; }
+.hero--small {
+  flex: 0 0 auto;
+  height: 150px;
+  min-height: 150px;
+}
 .hero--small::after { height: 60px; }
 
 .brand-mark {
@@ -105,28 +89,24 @@ body {
   height: 46px;
   width: auto;
   display: block;
-  /* halo krem tipis: logo gelap tetap kebaca di atas bunga sakura */
   filter: drop-shadow(0 1px 5px rgba(250,245,236,.95)) drop-shadow(0 0 10px rgba(250,245,236,.7));
 }
 
-/* ---------- Kartu form krem ----------
-   Menumpuk lebih jauh ke atas hero, latar sedikit transparan
-   + backdrop blur supaya ilustrasi membaur lembut di balik
-   kartu (efek blur seperti referensi), bayangan diffuse. */
 .card {
   position: relative;
   margin-top: -80px;
-  /* Kaca buram sedang: ilustrasi membaur lembut di balik tepi atas kartu */
-  background: rgba(250,245,236,.9);
+  background: rgba(250,245,236,.92);
   -webkit-backdrop-filter: blur(16px) saturate(1.15);
   backdrop-filter: blur(16px) saturate(1.15);
   border-top: 1px solid rgba(255,255,255,.65);
   border-radius: 30px 30px 0 0;
   box-shadow: 0 -20px 55px rgba(62,45,35,.16), 0 1px 0 rgba(255,255,255,.45) inset;
-  /* Kartu dirapatkan supaya gambar di atas lebih banyak terlihat */
   padding: 20px 22px 24px;
 }
-.card--flat { margin-top: -20px; }
+.card--flat {
+  margin-top: -20px;
+  flex: 1 0 auto;
+}
 
 h1 {
   font-family: var(--serif);
@@ -144,8 +124,6 @@ h1 {
   margin: 0 0 14px;
 }
 
-/* ---------- Tab Voucher / Member ---------- */
-/* ---------- Form ---------- */
 label {
   display: block;
   font-size: 13px;
@@ -168,15 +146,20 @@ input[type="password"] {
   font-size: 16px;
   color: var(--ink);
   outline: none;
+  -webkit-appearance: none;
+  appearance: none;
 }
 input[type="text"]:focus,
 input[type="password"]:focus { border-color: var(--sage); }
 input::placeholder { color: #b8ab9c; }
 
 .btn {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   height: 48px;
+  padding: 0 16px;
   border: 0;
   border-radius: 12px;
   background: var(--btn);
@@ -189,17 +172,12 @@ input::placeholder { color: #b8ab9c; }
   margin-top: 18px;
   text-decoration: none;
   text-align: center;
-  line-height: 52px;
+  line-height: 1;
+  -webkit-appearance: none;
+  appearance: none;
 }
 .btn:active { opacity: .85; }
 
-.btn-wa {
-  background: var(--wa);
-  font-family: var(--sans);
-  font-size: 15px;
-  font-weight: 700;
-  margin-top: 12px;
-}
 .btn-ghost {
   background: transparent;
   color: var(--ink);
@@ -218,6 +196,7 @@ input::placeholder { color: #b8ab9c; }
   font-size: 13px;
   line-height: 1.45;
   margin: 0 0 16px;
+  word-break: break-word;
 }
 
 .footer {
@@ -227,7 +206,6 @@ input::placeholder { color: #b8ab9c; }
   margin-top: 14px;
 }
 
-/* ---------- Status / info rows ---------- */
 .rows { margin-top: 6px; }
 .row {
   display: flex;
@@ -242,7 +220,8 @@ input::placeholder { color: #b8ab9c; }
 .row .v { font-weight: 600; text-align: right; word-break: break-all; }
 
 .check {
-  width: 64px; height: 64px;
+  width: 64px;
+  height: 64px;
   margin: 6px auto 14px;
   border-radius: 50%;
   background: var(--sage);
@@ -264,11 +243,6 @@ input::placeholder { color: #b8ab9c; }
   word-break: break-word;
 }
 
-/* ============================================================
-   DESKTOP (lebar >= 768px) — layout split seperti contoh:
-   kartu landscape di tengah background pink, form krem di kiri,
-   ilustrasi sakura di kanan dengan tepi kiri yang larut lembut.
-   ============================================================ */
 @media (min-width: 768px) {
   body {
     display: flex;
@@ -278,8 +252,6 @@ input::placeholder { color: #b8ab9c; }
     padding: 20px;
   }
   .page {
-    /* Mengambang kayak contoh, tapi margin pink di tepi dibuat kecil
-       (20px) supaya kartu tetap hampir memenuhi layar */
     max-width: none;
     width: 100%;
     height: auto;
@@ -291,16 +263,13 @@ input::placeholder { color: #b8ab9c; }
     background: var(--cream);
     box-shadow: 0 30px 80px rgba(62,45,35,.28);
   }
-  /* Ilustrasi pindah ke kolom kanan */
   .hero {
     order: 2;
+    flex: none;
     height: auto;
     min-height: 520px;
   }
   .hero::before {
-    /* fade horizontal: tepi kiri larut ke krem, seperti contoh.
-       Gambar portrait + posisi 68% supaya pagoda (kanan) tetap
-       terlihat di kolom yang sempit. Tanpa blur. */
     -webkit-mask-image:
       linear-gradient(to right, transparent 0%, #000 32%, #000 100%),
       linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
@@ -309,20 +278,25 @@ input::placeholder { color: #b8ab9c; }
       linear-gradient(to right, transparent 0%, #000 32%, #000 100%),
       linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
     mask-composite: intersect;
-    /* panel ilustrasi lebih lebar: posisi 60% biar sakura kiri
-       dan pagoda kanan sama-sama kelihatan */
     background-position: 60% 20%;
   }
   .hero::after {
-    /* wash horizontal: krem di kiri, transparan ke kanan */
-    left: 0; top: 0; bottom: 0; right: auto;
-    width: 320px; height: auto;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    right: auto;
+    width: 320px;
+    height: auto;
     background: linear-gradient(to right,
       var(--cream) 0%,
       rgba(250,245,236,.45) 45%,
       rgba(250,245,236,0) 100%);
   }
-  .hero--small { height: auto; min-height: 0; }
+  .hero--small {
+    flex: none;
+    height: auto;
+    min-height: 0;
+  }
   .hero--small::after { height: auto; }
   .brand-mark {
     left: auto;
@@ -330,7 +304,6 @@ input::placeholder { color: #b8ab9c; }
     top: 20px;
   }
   .brand-mark img { height: 54px; }
-  /* Form di kolom kiri, tanpa overlap & tanpa blur kaca */
   .card {
     order: 1;
     margin-top: 0;
@@ -345,13 +318,14 @@ input::placeholder { color: #b8ab9c; }
     flex-direction: column;
     justify-content: center;
   }
-  .card--flat { margin-top: 0; }
+  .card--flat {
+    flex: none;
+    margin-top: 0;
+  }
   h1 { font-size: 30px; }
-  /* ---- Rapat vertikal: kartu muat satu layar laptop, tanpa scroll ---- */
   .subtitle { margin-bottom: 12px; }
   label { margin: 10px 0 6px; }
   input[type="text"], input[type="password"] { height: 44px; }
   .btn { height: 46px; }
-  .btn-wa { margin-top: 8px; }
   .footer { margin-top: 12px; }
 }

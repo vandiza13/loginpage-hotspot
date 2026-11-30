@@ -15,21 +15,17 @@
     </div>
     <div class="card card--flat">
       <h1>Terjadi kesalahan.</h1>
-      <p class="subtitle">Coba lagi, atau hubungi admin lewat WhatsApp bila masalah berlanjut.</p>
+      <p class="subtitle">Coba login kembali, atau hubungi admin bila masalah berlanjut.</p>
       <div class="big-err" id="big-error" hidden>$(error)</div>
       <a class="btn" href="$(link-login)">Kembali ke Login</a>
-      <a class="btn btn-wa" href="https://wa.me/6282286755130?text=Halo%2C%20saya%20mengalami%20kendala%20login%20ARRIFDA.ID">Chat Admin via WhatsApp</a>
       <p class="footer">ARRIFDA.ID &middot; Solusi Internet Anti Lelet &middot; Layanan 24 Jam</p>
     </div>
   </div>
   <script>
-    /* Kotak error hanya muncul kalau ada pesan error beneran.
-       Di browser biasa isinya masih "$(error)" mentah -> tetap sembunyi.
-       Di MikroTik, $(error) sudah diganti pesan asli. */
     (function () {
       var el = document.getElementById('big-error');
       if (!el) return;
-      var t = el.textContent.trim();
+      var t = (el.textContent || el.innerText || '').replace(/^\s+|\s+$/g, '');
       if (t && t.indexOf('$(') === -1) el.hidden = false;
     })();
   </script>

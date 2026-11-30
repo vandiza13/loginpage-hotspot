@@ -1,111 +1,69 @@
 # ARRIFDA.ID — Template Login Page Hotspot MikroTik
 
-Template login page hotspot gaya elegan (referensi: split login krem + ilustrasi
-sakura ukiyo-e). Dibuat untuk klien **Anto Aer** — deal Rp70rb, scope: buat
-login page saja (voucher saja, tanpa member), pemasangan di MikroTik urusan klien.
+Template login page hotspot gaya elegan (split krem + ilustrasi sakura ukiyo-e)
+untuk **ARRIFDA.ID**, mendukung **RouterOS v6 & v7** (HTTP-CHAP maupun HTTP-PAP),
+100% self-contained tanpa CDN, font, atau link eksternal.
 
-## Isi folder (ini yang diunggah ke MikroTik sebagai html-directory)
+## Struktur Folder
 
-| File | Fungsi |
-|------|--------|
-| `login.html` | Halaman utama: form login username + password voucher |
-| `alogin.html` | Halaman sukses login, auto-pindah ke status |
-| `status.html` | Status koneksi: username, IP, MAC, uptime, sisa waktu, download/upload |
-| `logout.html` | Konfirmasi sudah logout + tombol login lagi |
-| `error.html` | Menampilkan pesan error `$(error)` |
-| `style.css` | Satu file CSS bersama (self-contained, tanpa CDN/font eksternal) |
-| `md5.js` | Implementasi MD5 (RFC 1321) untuk login CHAP — sudah dites dengan test vector resmi |
-| `img/sakura-portrait.jpg` | Ilustrasi sakura (pohon, pagoda, dermaga, gunung, batu) — versi enhance dari gambar referensi, 1000×968 |
-| `img/logo-dark.png` | Logo ARRIFDA.ID versi gelap (dipakai di semua halaman) |
+```text
+loginpage-hotspot/
+├── login.html              # Halaman login voucher (CHAP + PAP)
+├── alogin.html             # Halaman sukses login, auto-pindah ke status.html
+├── status.html             # Status koneksi (uptime, sisa waktu/kuota, download/upload, logout hapus cookie)
+├── logout.html             # Konfirmasi sudah logout + tombol login lagi
+├── error.html              # Halaman fatal error hotspot
+├── style.css               # CSS responsif mobile & desktop (self-contained)
+├── md5.js                  # MD5 RFC 1321 binary-safe khusus CHAP MikroTik
+├── img/
+│   ├── logo-dark.png       # Logo ARRIFDA.ID
+│   └── sakura-portrait.jpg # Ilustrasi sakura ukiyo-e
+├── install-arrifda.rsc     # Script install otomatis via WinBox Terminal
+└── README.md               # Dokumentasi pemasangan
+```
 
-Total folder: ~330 KB — ringan, aman untuk flash router kecil.
+Total ukuran aset hotspot: ~299 KB — ringan untuk router dengan flash kecil (16 MB).
 
-## Data asli Anto (sudah terpasang)
+## Alur Pelanggan
 
-| Data | Nilai |
-|------|-------|
-| Brand | ARRIFDA.ID — "Solusi Internet Anti Lelet" |
-| Logo | `img/logo-dark.png` (monogram A + ARRIFDA.ID, dari foto logo yang dikirim Anto) |
-| Nomor WhatsApp | 082286755130 (`wa.me/6282286755130`) — chat admin di halaman error |
-| Login | Username + password voucher (tanpa tab Member) |
+1. Pelanggan sambung ke WiFi → halaman `login.html` muncul otomatis.
+2. Masukkan **username** dan **password** voucher → klik **Masuk**.
+3. Jika benar → `alogin.html` tampil ~2 detik lalu otomatis masuk ke `status.html`.
+4. Jika salah (atau voucher habis / sudah dipakai di perangkat lain) → `login.html`
+   menampilkan kotak error merah (username tetap terisi agar tidak perlu mengetik ulang).
+5. Jika klik **Logout** di `status.html` → cookie login ikut dihapus (`erase-cookie=on`)
+   sehingga pelanggan bisa langsung ganti voucher lain.
 
-## Alur login voucher (yang dialami pelanggan)
+---
 
-1. Pelanggan sambung WiFi → halaman login ini muncul.
-2. Pelanggan masukkan **username** dan **password** dari kartu voucher
-   (keduanya tercetak di voucher, username dan password berbeda) → **Masuk**.
-3. Kalau benar → langsung online. Kalau salah → halaman error muncul,
-   ada tombol chat admin via WhatsApp di sana.
+## Cara Pasang di MikroTik
 
-## Cara pasang di MikroTik — tinggal pasang, tidak ada penyesuaian file lagi
+### Cara 1 — Upload Langsung via WinBox (Disarankan / Bisa Tanpa Internet di Router)
 
-1. Di WinBox: **Files** → unggah folder **`hotspot`** ini ke router
-   (drag foldernya ke jendela Files). Isinya akan bergabung dengan folder
-   `flash/hotspot/` bawaan router dan menggantikan halaman login default
-   dengan halaman ARRIFDA.ID ini. Kalau mau aman, backup dulu isi folder
-   hotspot bawaan router ke laptop sebelum menimpa.
-   Pemetaan file (tujuan di router = `flash/hotspot/`):
+1. Buka **WinBox → Files**, cek lokasi folder hotspot bawaan router:
+   - Router tipe flash (hAP lite, hAP ac2, RB941, RB951, GR3, dll.): `flash/hotspot/`
+   - Router tipe NAND/eMMC/CHR/x86 (RB4011, RB5009, CCR, CHR): `hotspot/`
+   *(Opsional: backup dulu folder bawaan sebelum menimpa.)*
+2. Drag & drop file berikut ke dalam folder hotspot router (`flash/hotspot/` atau `hotspot/`):
+   - `login.html`, `alogin.html`, `status.html`, `logout.html`, `error.html`, `style.css`, `md5.js`
+   - Folder `img/` (berisi `logo-dark.png` dan `sakura-portrait.jpg`)
+   File bawaan lain seperti `redirect.html`, `rlogin.html`, `radvert.html`, `error.txt`, `api.json`, `favicon.ico` biarkan tetap ada.
+3. Pastikan di **IP → Hotspot → Server Profiles → tab General/HTML**, **HTML Directory** mengarah ke folder hotspot tersebut (`flash/hotspot` atau `hotspot`).
 
-   | File kita | Tujuan | Keterangan |
-   |-----------|--------|------------|
-   | `login.html` | `flash/hotspot/login.html` | menimpa bawaan |
-   | `alogin.html` | `flash/hotspot/alogin.html` | menimpa bawaan |
-   | `status.html` | `flash/hotspot/status.html` | menimpa bawaan |
-   | `logout.html` | `flash/hotspot/logout.html` | menimpa bawaan |
-   | `error.html` | `flash/hotspot/error.html` | menimpa bawaan |
-   | `md5.js` | `flash/hotspot/md5.js` | menimpa bawaan |
-   | `style.css` | `flash/hotspot/style.css` | baru — beda tempat dengan bawaan `css/style.css`, tidak bentrok |
-   | `img/logo-dark.png`, `img/sakura-portrait.jpg` | `flash/hotspot/img/` | baru — gabung dengan `passwd.svg` / `user.svg` bawaan |
-   | `README.md` | `flash/hotspot/README.md` | baru — hanya petunjuk, diabaikan router |
+### Cara 2 — Otomatis via Terminal (`install-arrifda.rsc`)
 
-   File bawaan yang **tidak disentuh dan tetap jalan**: `radvert.html`,
-   `redirect.html`, `rlogin.html`, `api.json`, `error.txt`, `favicon.ico`,
-   folder `css/` dan `xml/`.
-2. **IP → Hotspot → Server Profiles** → pilih profile hotspot → tab **HTML** →
-   pastikan **HTML Directory** terisi `hotspot` (ini bawaan router,
-   tidak perlu diubah).
-3. Pastikan file `md5.js` ikut terunggah (dibutuhkan saat CHAP aktif).
-4. **WAJIB supaya tombol WhatsApp bisa dibuka SEBELUM login:** saat pelanggan
-   masih di halaman login, dia belum punya internet — jadi link WhatsApp
-   tidak akan terbuka kecuali domain WhatsApp diizinkan lewat Walled Garden.
-   Di terminal WinBox jalankan:
-   ```
-   /ip hotspot walled-garden add dst-host=wa.me
-   /ip hotspot walled-garden add dst-host=api.whatsapp.com
-   /ip hotspot walled-garden add dst-host=*.whatsapp.com
-   /ip hotspot walled-garden add dst-host=*.whatsapp.net
-   ```
-   (`wa.me` itu link singkatnya; saat diklik dia dialihkan ke
-   `api.whatsapp.com`, jadi keduanya harus diizinkan.)
-   **Cara tes:** dari HP yang BELUM login, buat login gagal sekali
-   (sengaja salah password) → di halaman error, ketuk
-   "Chat Admin via WhatsApp" — WhatsApp harus langsung terbuka ke chat Anto.
-   Kalau malah muncul halaman error / tidak bisa dibuka, berarti Walled
-   Garden belum aktif — ulangi langkah 4.
-5. Buat user voucher di **IP → Hotspot → Users** (atau User Manager):
-   username dan password diisi sesuai yang tercetak di kartu voucher
-   (username dan password berbeda — jangan samakan).
-6. Tes login: sambungkan HP ke WiFi hotspot, halaman login ini harus muncul.
-   Masukkan username + password voucher → harus langsung online.
+*Syarat: Perubahan file terbaru sudah di-push ke branch `main` repo GitHub, dan router memiliki koneksi internet.*
 
-## Kalau ada masalah
+1. Buka **WinBox → New Terminal**.
+2. Salin & tempel seluruh isi [`install-arrifda.rsc`](install-arrifda.rsc) lalu tekan **Enter**.
+3. Script akan otomatis mendeteksi folder `flash/hotspot` atau `hotspot` lalu mengunduh seluruh file (termasuk folder `img/`).
 
-| Gejala | Penyebab & solusi |
+---
+
+## Troubleshooting
+
+| Gejala | Penyebab & Solusi |
 |--------|-------------------|
-| Tombol WhatsApp tidak bisa dibuka sebelum login | Walled Garden belum ditambahkan — ulangi langkah 4 di atas |
-| Username/password ditolak / "invalid username or password" | User voucher belum dibuat, atau username/password salah ketik — cek langkah 5 |
-| Halaman login tidak muncul saat sambung WiFi | File belum masuk ke folder `hotspot` router, atau HTML Directory di Server Profile bukan `hotspot` — cek langkah 1 dan 2 |
-| Setelah login langsung logout / halaman status tidak tampil | Cek `md5.js` sudah terunggah (langkah 3); kalau hotspot pakai PAP saja, file ini tidak dipakai |
-
-## Catatan teknis
-
-- Variabel `$(...)` (mis. `$(link-login-only)`, `$(chap-id)`, `$(error)`)
-  diisi otomatis oleh RouterOS — di luar router tampil mentah, itu wajar.
-- Semua halaman sengaja ditulis **tanpa `$(if ...)` di dalam JavaScript**
-  dan tanpa kode mentah yang terlihat — jadi halaman tetap tampil bersih
-  saat dibuka di browser biasa, dan jalan normal di MikroTik.
-- Tidak ada font/CDN eksternal: semua aset lokal, halaman tetap tampil
-  penuh walau pelanggan belum login (belum ada internet).
-- Login CHAP: password di-hash MD5 di browser sebelum dikirim
-  (`submitLogin` di `login.html`); kalau hotspot pakai PAP (tanpa CHAP),
-  form dikirim biasa — dua-duanya didukung otomatis.
+| Gambar logo / background tidak muncul | Pastikan folder `img/` beserta `logo-dark.png` dan `sakura-portrait.jpg` sudah ikut terunggah di dalam folder hotspot |
+| Login selalu ditolak padahal voucher benar | Pastikan `md5.js` versi terbaru ikut terunggah, dan user voucher sudah dibuat di **IP → Hotspot → Users** |
+| Setelah Logout langsung masuk lagi | Pastikan `status.html` versi terbaru sudah terpasang (membawa parameter `erase-cookie=on`) |

@@ -5,11 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="pragma" content="no-cache">
   <meta http-equiv="expires" content="-1">
-  <meta http-equiv="refresh" content="$(refresh-timeout)">
   <title>ARRIFDA.ID — Status</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-refresh="$(refresh-timeout-secs)">
   <div class="page">
     <div class="hero hero--small">
       <div class="brand-mark"><img src="img/logo-dark.png" alt="ARRIFDA.ID"></div>
@@ -23,27 +22,36 @@
         <div class="row"><span class="k">Alamat IP</span><span class="v">$(ip)</span></div>
         <div class="row"><span class="k">MAC Address</span><span class="v">$(mac)</span></div>
         <div class="row"><span class="k">Terhubung selama</span><span class="v">$(uptime)</span></div>
-        <div class="row" data-cond><span class="k">Sisa waktu</span><span class="v">$(session-time-left)</span></div>
-        <div class="row" data-cond><span class="k">Download</span><span class="v">$(bytes-in-nice)</span></div>
-        <div class="row" data-cond><span class="k">Upload</span><span class="v">$(bytes-out-nice)</span></div>
+        <div class="row"><span class="k">Sisa waktu</span><span class="v">$(session-time-left)</span></div>
+        <div class="row"><span class="k">Sisa kuota</span><span class="v">$(remain-bytes-total-nice)</span></div>
+        <div class="row"><span class="k">Download</span><span class="v">$(bytes-out-nice)</span></div>
+        <div class="row"><span class="k">Upload</span><span class="v">$(bytes-in-nice)</span></div>
       </div>
 
-      <a class="btn" href="$(link-logout)">Logout</a>
-      <a class="btn btn-ghost" href="$(link-login)">Kembali ke Login</a>
+      <form action="$(link-logout)" name="logout" method="get">
+        <input type="hidden" name="erase-cookie" value="on">
+        <button type="submit" class="btn">Logout</button>
+      </form>
+      <button type="button" class="btn btn-ghost" onclick="location.reload()">Perbarui Status</button>
       <p class="footer">ARRIFDA.ID &middot; Solusi Internet Anti Lelet &middot; Layanan 24 Jam</p>
     </div>
   </div>
   <script>
-    /* Baris disembunyikan kalau nilainya kosong atau masih mentah "$(...)".
-       Di MikroTik, RouterOS mengganti semua variabel dengan nilai beneran,
-       jadi semua baris tampil. Di browser biasa nilainya masih mentah —
-       disembunyikan, jadi tidak ada kode mentah yang terlihat. */
     (function () {
-      document.querySelectorAll('.row').forEach(function (r) {
-        var v = r.querySelector('.v');
-        var t = v ? v.textContent.trim() : '';
-        if (!t || t.indexOf('$(') !== -1) r.style.display = 'none';
-      });
+      var rows = document.querySelectorAll('.row');
+      for (var i = 0; i < rows.length; i++) {
+        var v = rows[i].querySelector('.v');
+        var t = v ? (v.textContent || v.innerText || '').replace(/^\s+|\s+$/g, '') : '';
+        if (!t || t.indexOf('$(') !== -1) {
+          rows[i].style.display = 'none';
+        }
+      }
+
+      var rawRefresh = document.body.getAttribute('data-refresh') || '';
+      var sec = parseInt(rawRefresh, 10);
+      if (sec > 0 && rawRefresh.indexOf('$(') === -1) {
+        setTimeout(function () { location.reload(); }, sec * 1000);
+      }
     })();
   </script>
 </body>

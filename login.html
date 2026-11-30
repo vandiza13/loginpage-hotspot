@@ -9,15 +9,11 @@
   <link rel="stylesheet" href="style.css">
   <script src="md5.js"></script>
   <script>
-    /* Kirim login. Kalau MikroTik pakai CHAP, nilai chap-id &
-       chap-challenge sudah diisi server ke input tersembunyi di bawah,
-       jadi password dikirim sebagai hash MD5 lewat form sendin.
-       Kalau nilainya masih mentah "$(...)" (preview di browser biasa)
-       atau kosong (login tanpa CHAP), form utama dikirim seperti biasa. */
     function submitLogin(f) {
-      var chapId = document.getElementById('chap-id').value;
-      var chapChallenge = document.getElementById('chap-challenge').value;
+      var chapId = '$(chap-id)';
+      var chapChallenge = '$(chap-challenge)';
       if (chapId && chapId.indexOf('$(') === -1) {
+        if (typeof hexMD5 !== 'function') return true;
         document.sendin.username.value = f.username.value;
         document.sendin.password.value = hexMD5(chapId + f.password.value + chapChallenge);
         document.sendin.submit();
@@ -28,39 +24,30 @@
   </script>
 </head>
 <body>
-  <!-- Form tersembunyi untuk login CHAP (dipakai submitLogin di atas).
-       Nilai $(...) di sini tidak terlihat di browser, dan di MikroTik
-       asli sudah diganti server dengan nilai beneran sebelum dikirim. -->
-  <form name="sendin" action="$(link-login-only)" method="post">
+  <form name="sendin" action="$(link-login-only)" method="post" style="display:none">
     <input type="hidden" name="username">
     <input type="hidden" name="password">
     <input type="hidden" name="dst" value="$(link-orig)">
-    <input type="hidden" name="popup" value="true">
+    <input type="hidden" name="popup" value="false">
   </form>
-  <input type="hidden" id="chap-id" value="$(chap-id)">
-  <input type="hidden" id="chap-challenge" value="$(chap-challenge)">
 
   <div class="page">
-
-    <!-- Panel atas: ilustrasi sakura ukiyo-e -->
     <div class="hero">
       <div class="brand-mark"><img src="img/logo-dark.png" alt="ARRIFDA.ID"></div>
     </div>
 
-    <!-- Panel bawah: form krem -->
     <div class="card">
       <h1>Selamat datang!</h1>
       <p class="subtitle">Internet cepat &amp; stabil, langsung online. Masuk dengan username dan password voucher kamu.</p>
 
       <div class="alert" id="login-error" hidden>$(error)</div>
 
-      <!-- ===== Form Login (username + password voucher) ===== -->
       <div id="panel-voucher">
         <form name="login" action="$(link-login-only)" method="post" onsubmit="return submitLogin(this)">
           <input type="hidden" name="dst" value="$(link-orig)">
-          <input type="hidden" name="popup" value="true">
+          <input type="hidden" name="popup" value="false">
           <label for="username">Username</label>
-          <input type="text" id="username" name="username" placeholder="Masukkan username" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+          <input type="text" id="username" name="username" data-username="$(username)" placeholder="Masukkan username" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
           <label for="password">Password</label>
           <input type="password" id="password" name="password" placeholder="Masukkan password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required>
           <button type="submit" class="btn">Masuk</button>
@@ -71,15 +58,20 @@
     </div>
   </div>
   <script>
-    /* Kotak error hanya muncul kalau ada pesan error beneran.
-       Di browser biasa isinya masih "$(error)" mentah -> tetap sembunyi.
-       Di MikroTik, $(error) sudah diganti pesan asli, atau kosong
-       kalau tidak ada error. */
     (function () {
-      var el = document.getElementById('login-error');
-      if (!el) return;
-      var t = el.textContent.trim();
-      if (t && t.indexOf('$(') === -1) el.hidden = false;
+      var errBox = document.getElementById('login-error');
+      if (errBox) {
+        var t = (errBox.textContent || errBox.innerText || '').replace(/^\s+|\s+$/g, '');
+        if (t && t.indexOf('$(') === -1) errBox.hidden = false;
+      }
+
+      var userInput = document.getElementById('username');
+      if (userInput) {
+        var prevUser = userInput.getAttribute('data-username') || '';
+        if (prevUser && prevUser.indexOf('$(') === -1) {
+          userInput.value = prevUser;
+        }
+      }
     })();
   </script>
 </body>
