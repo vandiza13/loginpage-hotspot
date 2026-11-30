@@ -18,7 +18,7 @@ loginpage-hotspot/
 ├── img/
 │   ├── logo-dark.png       # Logo ARRIFDA.ID
 │   └── sakura-portrait.jpg # Ilustrasi sakura ukiyo-e
-├── install-arrifda.rsc     # Script install otomatis via WinBox Terminal
+├── install-arrifda.rsc     # Script install 1 baris (aman untuk MikroTik HP & WinBox PC)
 └── README.md               # Dokumentasi pemasangan
 ```
 
@@ -36,27 +36,27 @@ Total ukuran aset hotspot: ~299 KB — ringan untuk router dengan flash kecil (1
 
 ---
 
-## Cara Pasang di MikroTik
+## Cara Pasang di MikroTik (ROS v6 & v7)
 
-### Cara 1 — Upload Langsung via WinBox (Disarankan / Bisa Tanpa Internet di Router)
+### Cara 1 — Terminal 1 Baris (Bisa Copas dari Aplikasi MikroTik HP maupun WinBox PC)
+
+*Syarat: MikroTik menyala dan terhubung ke internet.*
+
+Buka **Terminal** di aplikasi MikroTik HP (atau **WinBox → New Terminal**), salin & tempel **1 baris** berikut lalu tekan **Enter**:
+
+```mikrotik
+{ /tool fetch url="https://raw.githubusercontent.com/vandiza13/loginpage-hotspot/main/install-arrifda.rsc" dst-path="install-arrifda.rsc" check-certificate=no; :delay 1s; /import file-name="install-arrifda.rsc"; /file remove "install-arrifda.rsc" }
+```
+
+Atau langsung salin seluruh isi [`install-arrifda.rsc`](install-arrifda.rsc) (juga sudah format 1 baris murni, tanpa file sementara).
+
+### Cara 2 — Upload Langsung via WinBox → Files (Tanpa Internet di Router)
 
 1. Buka **WinBox → Files**, cek lokasi folder hotspot bawaan router:
    - Router tipe flash (hAP lite, hAP ac2, RB941, RB951, GR3, dll.): `flash/hotspot/`
    - Router tipe NAND/eMMC/CHR/x86 (RB4011, RB5009, CCR, CHR): `hotspot/`
-   *(Opsional: backup dulu folder bawaan sebelum menimpa.)*
-2. Drag & drop file berikut ke dalam folder hotspot router (`flash/hotspot/` atau `hotspot/`):
-   - `login.html`, `alogin.html`, `status.html`, `logout.html`, `error.html`, `style.css`, `md5.js`
-   - Folder `img/` (berisi `logo-dark.png` dan `sakura-portrait.jpg`)
-   File bawaan lain seperti `redirect.html`, `rlogin.html`, `radvert.html`, `error.txt`, `api.json`, `favicon.ico` biarkan tetap ada.
-3. Pastikan di **IP → Hotspot → Server Profiles → tab General/HTML**, **HTML Directory** mengarah ke folder hotspot tersebut (`flash/hotspot` atau `hotspot`).
-
-### Cara 2 — Otomatis via Terminal (`install-arrifda.rsc`)
-
-*Syarat: Perubahan file terbaru sudah di-push ke branch `main` repo GitHub, dan router memiliki koneksi internet.*
-
-1. Buka **WinBox → New Terminal**.
-2. Salin & tempel seluruh isi [`install-arrifda.rsc`](install-arrifda.rsc) lalu tekan **Enter**.
-3. Script akan otomatis mendeteksi folder `flash/hotspot` atau `hotspot` lalu mengunduh seluruh file (termasuk folder `img/`).
+2. Drag & drop 7 file (`login.html`, `alogin.html`, `status.html`, `logout.html`, `error.html`, `style.css`, `md5.js`) dan folder `img/` ke dalam folder hotspot router.
+3. Pastikan di **IP → Hotspot → Server Profiles**, **HTML Directory** mengarah ke folder hotspot tersebut.
 
 ---
 
