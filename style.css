@@ -189,8 +189,8 @@ input::placeholder { color: #b8ab9c; }
 .btn-wa {
   background: var(--wa);
   font-family: var(--sans);
-  font-size: 14px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   margin-top: 10px;
 }
 .btn-ghost {
